@@ -151,13 +151,13 @@ echo "Building $packagedir"
 
   tar -xf $package
   pushd $packagedir
-
+<!--
   case $packagedir in
     hyprland-protocols-[0-9]* )
       mkdir build
       cd build
-        meson setup --prefix=/usr ..
-    ;;<!--
+        meson setup - -prefix=/usr ..
+    ;;
 
     aquamarine-[0-9]* )
 
@@ -173,20 +173,20 @@ echo "Building $packagedir"
               -D CMAKE_BUILD_TYPE=Release        \
               -D CMAKE_SKIP_INSTALL_RPATH=ON     \
               -G Ninja ..
-    ;;-->
-
-    * )
-      mkdir build
-      cd    build
-        cmake -D CMAKE_INSTALL_PREFIX=/usr       \
-              -D CMAKE_BUILD_TYPE=Release        \
-              -D CMAKE_SKIP_INSTALL_RPATH=ON     \
-              -D INSTALL_QML_PREFIX=/lib/qt6/qml \
-              -D DISABLE_TESTS=ON                \
-              -D BUILD_TESTING=OFF               \
-              -W no-author -G Ninja ..
     ;;
-  esac
+
+    * )-->
+  mkdir build
+  cd    build
+  cmake -D CMAKE_INSTALL_PREFIX=/usr       \
+        -D CMAKE_BUILD_TYPE=Release        \
+        -D CMAKE_SKIP_INSTALL_RPATH=ON     \
+        -D INSTALL_QML_PREFIX=/lib/qt6/qml \
+        -D DISABLE_TESTS=ON                \
+        -D BUILD_TESTING=OFF               \
+        -W no-author -G Ninja ..<!--
+    ;;
+  esac-->
 
   ninja
   as_root ninja install
