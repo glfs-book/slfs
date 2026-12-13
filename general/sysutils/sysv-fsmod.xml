@@ -4,23 +4,26 @@
   <!ENTITY % general-entities SYSTEM "../../general.ent">
   %general-entities;
 
-  <!ENTITY s4-3b1-pc7300-download "https://github.com/dgesswein/s4-3b1-pc7300/archive/&s4-3b1-pc7300-version;/s4-3b1-pc7300-&s4-3b1-pc7300-version;.tar.gz">
+  <!ENTITY sysv-fsmod-root
+    "https://github.com/glfs-book/sysv-fsmod/archive">
+  <!ENTITY sysv-fsmod-download
+    "&sysv-fsmod-root;/&sysv-fsmod-version;/sysv-fsmod-&sysv-fsmod-version;.tar.gz">
 ]>
 
-<sect1 id="s4-3b1-pc7300" xreflabel="s4-3b1-pc7300-&s4-3b1-pc7300-minor-version;">
-  <?dbhtml filename="s4-3b1-pc7300.html"?>
+<sect1 id="sysv-fsmod" xreflabel="SysV-FSMod-&sysv-fsmod-version;">
+  <?dbhtml filename="sysv-fsmod.html"?>
 
-  <title>s4-3b1-pc7300-&s4-3b1-pc7300-minor-version;</title>
+  <title>SysV-FSMod-&sysv-fsmod-version;</title>
 
-  <indexterm zone="s4-3b1-pc7300">
-    <primary sortas="a-s4-3b1-pc7300">s4-3b1-pc7300</primary>
+  <indexterm zone="sysv-fsmod">
+    <primary sortas="a-sysv-fsmod">SysV-FSMod</primary>
   </indexterm>
 
   <sect2 role="package">
-    <title>Introduction to s4-3b1-pc7300</title>
+    <title>Introduction to SysV-FSMod</title>
 
     <para>
-      The s4-3b1-pc7300 package contains a kernel module and various tools to
+      The SysV-FSMod package contains a kernel module and various tools to
       support reading and writing to and from CTIX and AT&amp;T 3B1 UNIX System
       Software hard disks.
     </para>
@@ -28,125 +31,102 @@
     <itemizedlist spacing="compact">
       <listitem>
         <para>
-          Download: <ulink url="&s4-3b1-pc7300-download;"/>
-        </para>
-      </listitem>
-      <listitem>
-        <para>
-          Supported kernel version: &s4-kernel;.x
+          Download: <ulink url="&sysv-fsmod-download;"/>
         </para>
       </listitem>
     </itemizedlist>
-
-    <bridgehead renderas="sect3">Additional Downloads</bridgehead>
-    <itemizedlist spacing="compact">
-      <listitem>
-        <para>
-          Required patch:
-          <ulink url="&dl-root;/s4-3b1-pc7300/s4-3b1-pc7300-&s4-3b1-pc7300-minor-version;-build_fixes-&s4-kernel;-1.patch"/>
-        </para>
-      </listitem>
-    </itemizedlist>
-
-    <tip><para>
-      The patch above is for linux-&s4-kernel;.x. If you have a different
-      kernel version, you'll want to choose the right patch for it.
-      See the <ulink url="&dl-root;/s4-3b1-pc7300/">patch
-      downloads</ulink> for one that supports your kernel. Kernels older than
-      6.18.x are not supported. If you have a new kernel, it may take some time
-      for there to be a patch for it. Upstream is defunct, and the SysV file
-      system driver in the kernel is gone, while every other file system moves
-      on to new and developing APIs. It appears we are one of the few public
-      resources, if not the only public resource, keeping this project up to
-      current APIs and C &amp; GCC standards.
-    </para></tip>
 
   </sect2>
 
   <sect2 role="installation">
-    <title>Installation of s4-3b1-pc7300</title>
+    <title>Installation of SysV-FSMod</title>
 
-    <para>
-      Apply a patch to make the library be built as shared instead of static,
-      build the kernel module unconditionally, and makes the module use
-      up-to-date interfaces and expected operations dictated by the kernel,
-      GCC, and glibc:
+    <note><para>
+      If the currently running kernel is a different version than you are
+      targeting, likely as a result of being in a chroot or haven't rebooted
+      after a kernel upgrade yet, building the kernel modules will cause a
+      build failure or will install modules for a kernel that is not the
+      target. The default variable that the kernel build system uses to check
+      for the kernel version will use <command>uname -r</command>, in turn
+      reporting the kernel version of the currently running host kernel and not
+      the target. This can be worked around by specifying
+      <envar>KERNEL_UNAME=&lt;x.x.x&gt;</envar> which will override the kernel
+      version to build against and install to. The target kernel version must
+      have already been built for this to work. If the kernel version doesn't
+      have a third digit, like <literal>6.16</literal> instead of
+      <literal>6.16.1</literal>, append a <literal>.0</literal> at the end,
+      like <literal>6.16.0</literal>. It should match the version found in
+      <filename class="directory">/usr/lib/modules</filename>.
+    </para><para>
+      If the above case apply to you, whether you're in a chroot or haven't yet
+      rebooted after a kernel upgrade, specify the kernel target by exporting
+      the variable now ahead of time to prevent needing to specify it for every
+      command:
     </para>
-
-<screen><userinput remap="pre">patch -Np1 -i ../s4-3b1-pc7300-&s4-3b1-pc7300-minor-version;-build_fixes-&s4-kernel;-1.patch</userinput></screen>
-
-    <para>
-      Under some conditions, <envar>PWD</envar> may not evaluate, leading to
-      the kernel module being unable to be installed. Change it to use
-      <envar>CURDIR</envar> instead:
-    </para>
-
-<screen><userinput remap="pre">sed -i 's/PWD/CURDIR/g' sysv/Makefile.daveb</userinput></screen>
+<screen><computeroutput>export KERNEL_UNAME=&lt;x.x.x&gt;</computeroutput></screen></note>
 
     <para>
       Compile the kernel module:
     </para>
 
-<screen><userinput>cd sysv &amp;&amp;
-make -f Makefile.daveb running</userinput></screen>
+    <screen><userinput>make modules</userinput></screen>
 
-    <tip><para>
-      Be sure to compile this kernel module booted into your LFS system, or if
-      in a chroot, have the same kernel version you built for the target as on
-      the host. Otherwise, directories that are assumed to exist will not be
-      found and the build process will fail.
-    </para></tip>
+    <note><para>
+      The source code you built the kernel from must be in the same location
+      you built the kernel. For example, if you built the kernel in
+      <filename class="directory">/sources/linux-6.16.1</filename>, the source
+      code should stay there and must not be deleted until the 3rd party
+      modules have been built. Some Linux distributions get around this by
+      installing development files in <filename
+      class="directory">/usr/src</filename>, but that is out of the scope of
+      this book.
+    </para></note>
 
     <para>
       Now install the kernel module as the &root; user:
     </para>
 
-<screen role="root"><userinput>make -f Makefile.daveb run_install</userinput></screen>
+<screen role="root"><userinput>make modules_install</userinput></screen>
 
     <important>
       <para>
-        When you update the kernel, you will also need to reinstall this
-        kernel module.
+        When you rebuild/upgrade the kernel, you will also need to reinstall
+        the kernel module.
       </para>
-
       <para>
-        This is because there is glue when kernel modules are built. This glue
-        doesn't matter too much with first party modules (modules in the kernel
-        source tree) as the modules are updated at the same time the kernel is.
-        At that point, there is new glue holding them together. However, when
-        it comes to third party modules, they aren't updated when the kernel
-        updates, so this glue the third party modules had on the kernel breaks.
-        This leads to broken kernel modules. This also applies if you stay on
-        the same kernel version but change some options, this can also break
-        the glue.
+        Kernel modules are installed in a versioned directory that, when they
+        are built against a different kernel version, will no longer match the
+        booted kernel version and cannot be used. Furthermore, there is glue
+        built, so any changes to the kernel can break that glue. For kernel
+        modules in the Linux source tree, known as first party modules, they
+        get updated and rebuilt alongside the kernel, so issues aren't ran
+        into for first-party modules. Third party modules aren't, however,
+        and need to be updated/rebuilt.
       </para>
-
       <para>
-        Be sure that when you reinstall the driver, make sure you are using
-        the new kernel and have the kernel source you built from. Otherwise
-        the driver will fail to install.
+        If you updated or changed the kernel (via different options) where the
+        module was built against it, you will have to reinstall the module.
       </para>
     </important>
 
     <para>
-      Now install the s4-3b1-pc7300 userland tools
+      If you set the <envar>KERNEL_UNAME</envar> variable, unset it now:
+    </para>
+
+    <screen><computeroutput>unset KERNEL_UNAME</computeroutput></screen>
+
+    <para>
+      Now install the SysV-FSMod userland tools
       by running the following commands:
     </para>
 
-<screen><userinput>cd .. &amp;&amp;
-make CC="cc -std=gnu17"</userinput></screen>
+    <screen><userinput>make bin</userinput></screen>
 
     <para>
       Now, as the &root; user:
     </para>
 
-<screen role="root"><userinput>install -vDm755 s4date s4disk s4dump s4export s4fs s4fsck \
-                s4import s4merge s4mkfs s4test s4vol      \
-                                -t /usr/bin/             &amp;&amp;
-install -vDm644 s4d.h s4fixed.h -t /usr/include/         &amp;&amp;
-install -vDm755 libs4.so        -t /usr/lib/             &amp;&amp;
-ln -svf         libs4.so           /usr/lib/libs4.so.0   &amp;&amp;
-ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
+<screen role="root"><userinput>make PREFIX=/usr install</userinput></screen>
 
   </sect2>
 
@@ -184,7 +164,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             is an SVR2 <command>date</command> that starts in 2000
             instead of 1900
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4date">
+          <indexterm zone="sysv-fsmod s4date">
             <primary sortas="b-s4date">s4date</primary>
           </indexterm>
         </listitem>
@@ -196,7 +176,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             is a tool to inspect volume images
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4disk">
+          <indexterm zone="sysv-fsmod s4disk">
             <primary sortas="b-s4disk">s4disk</primary>
           </indexterm>
         </listitem>
@@ -209,7 +189,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             is a hex/ascii dumper tuned for dumping volume and FS
             files
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4dump">
+          <indexterm zone="sysv-fsmod s4dump">
             <primary sortas="b-s4dump">s4dump</primary>
           </indexterm>
         </listitem>
@@ -221,7 +201,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             exports FSes from volumes into a mountable image file
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4export">
+          <indexterm zone="sysv-fsmod s4export">
             <primary sortas="b-s4export">s4export</primary>
           </indexterm>
         </listitem>
@@ -233,7 +213,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             is a tool for exploring FS image files
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4fs">
+          <indexterm zone="sysv-fsmod s4fs">
             <primary sortas="b-s4fs">s4fs</primary>
           </indexterm>
         </listitem>
@@ -246,7 +226,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             is an SVR2 <command>fsck</command> modified to work on
             a possibly byte-swapped FS image
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4fsck">
+          <indexterm zone="sysv-fsmod s4fsck">
             <primary sortas="b-s4fsck">s4fsck</primary>
           </indexterm>
         </listitem>
@@ -258,7 +238,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             merges an FS image into a volume file
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4import">
+          <indexterm zone="sysv-fsmod s4import">
             <primary sortas="b-s4import">s4import</primary>
           </indexterm>
         </listitem>
@@ -271,7 +251,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             merges multiple volume images into one, block by
             block
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4merge">
+          <indexterm zone="sysv-fsmod s4merge">
             <primary sortas="b-s4merge">s4merge</primary>
           </indexterm>
         </listitem>
@@ -284,7 +264,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             is an SVR2 <command>mkfs</command>, modified to generate
             a file and handle byte-swapping
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4mkfs">
+          <indexterm zone="sysv-fsmod s4mkfs">
             <primary sortas="b-s4mkfs">s4mkfs</primary>
           </indexterm>
         </listitem>
@@ -296,7 +276,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             is a filesystem information tool and a test app for libs4
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4test">
+          <indexterm zone="sysv-fsmod s4test">
             <primary sortas="b-s4test">s4test</primary>
           </indexterm>
         </listitem>
@@ -308,7 +288,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
           <para>
             is a tool for advanced manipulation of 3B1 volume images
           </para>
-          <indexterm zone="s4-3b1-pc7300 s4vol">
+          <indexterm zone="sysv-fsmod s4vol">
             <primary sortas="b-s4vol">s4vol</primary>
           </indexterm>
         </listitem>
@@ -322,7 +302,7 @@ ln -svf         libs4.so.0         /usr/lib/libs4.so.0.0</userinput></screen>
             PC/PC-7300 hard drives, hard drive images and their
             filesystems
           </para>
-          <indexterm zone="s4-3b1-pc7300 libs4">
+          <indexterm zone="sysv-fsmod libs4">
             <primary sortas="c-libs4">libs4</primary>
           </indexterm>
         </listitem>

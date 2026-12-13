@@ -27,6 +27,7 @@
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="limine.xml"/>
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="mtools.xml"/>
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="ripgrep.xml"/>
+  <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="sysv-fsmod.xml"/>
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="tealdeer.xml"/>
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="tinyxxd.xml"/>
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="waypipe.xml"/>

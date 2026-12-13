@@ -122,6 +122,7 @@ version, so keep this at that. -->
 <!ENTITY limine-version                      "12.9.3">
 <!ENTITY mtools-version                      "4.0.49">
 <!ENTITY ripgrep-version                     "15.2.0">
+<!ENTITY sysv-fsmod-version                  "1.0.1">
 <!ENTITY tealdeer-version                    "1.9.0">
 <!ENTITY tinyxxd-version                     "1.3.17">
 <!ENTITY waypipe-version                     "0.11.3">
@@ -271,9 +272,6 @@ version, so keep this at that. -->
 <!ENTITY freebee-minor-version               "058aef">
 <!ENTITY freebee-version                     "058aef25084ec68f4c3e464cbfdcfa3fb1da2628">
 <!ENTITY musashi-submodule-version           "fc7a6fc602e2fbcd24851670a5242358765feacf">
-<!ENTITY s4-3b1-pc7300-minor-version         "efe55b">
-<!ENTITY s4-3b1-pc7300-version               "efe55b8cc917e3e27bcae9786c5b5dec0469be45">
-<!ENTITY s4-kernel                           "7.3">
 <!ENTITY p20-emu-minor-version               "6ed08d">
 <!ENTITY p20-emu-version                     "6ed08d6e05c30f75c01803d8acdb7cad274d74da">
 <!-- Game-Emu -->

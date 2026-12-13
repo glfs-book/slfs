@@ -40,6 +40,15 @@
     -->
 
     <listitem>
+      <para>December 13th, 2026</para>
+      <itemizedlist>
+        <listitem>
+          <para>[zeckma] - s4-3b1-pc7300: Replace with SysV-FSMod.</para>
+        </listitem>
+      </itemizedlist>
+    </listitem>
+
+    <listitem>
       <para>December 11th, 2026</para>
       <itemizedlist>
         <listitem>
