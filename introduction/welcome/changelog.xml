@@ -43,7 +43,10 @@
       <para>December 30th, 2026</para>
       <itemizedlist>
         <listitem>
-          <para>[Sicarine] - libvpl: 2.17. -&gt; 2.18.0.</para>
+          <para>[Sicarine] - intel-onevpl: 26.4.0 -&gt; 26.4.5.</para>
+        </listitem>
+        <listitem>
+          <para>[Sicarine] - libvpl: 2.17.0 -&gt; 2.18.0.</para>
         </listitem>
         <listitem>
           <para>[Sicarine] - Go: 1.27.3 -&gt; 1.27.5.</para>
