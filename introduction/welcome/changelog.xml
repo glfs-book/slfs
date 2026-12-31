@@ -43,6 +43,12 @@
       <para>December 30th, 2026</para>
       <itemizedlist>
         <listitem>
+          <para>[Sicarine] - SIMDe: 0.8.2 -&gt; 0.8.4.</para>
+        </listitem>
+        <listitem>
+          <para>[Sicarine] - fastfetch: 2.70.0 -&gt; 2.73.1.</para>
+        </listitem>
+        <listitem>
           <para>[Sicarine] - OSTree: 2026.3 -&gt; 2026.8 (security).</para>
         </listitem>
         <listitem>
