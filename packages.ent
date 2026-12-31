@@ -151,12 +151,14 @@ version, so keep this at that. -->
 <!-- Python Dependencies -->
 <!ENTITY installer-version                   "1.1.0">
 <!ENTITY packageurl-python-version           "0.17.6">
-<!ENTITY platformdirs-version                "4.14.8">
+<!ENTITY platformdirs-version                "4.16.0">
 <!ENTITY pycurl-version                      "7.48.0">
 <!ENTITY python-sbom-version                 "0.5.0">
+<!ENTITY python-sbom-backend-version         "0.1.2">
 <!ENTITY structlog-version                   "26.1.0">
 <!ENTITY toml-version                        "0.10.2">
 <!ENTITY tornado-version                     "6.5.10">
+<!ENTITY uv-build-version                    "0.14.0">
 <!ENTITY zipremove-version                   "0.10.0">
 <!-- Python Modules -->
 <!ENTITY nvchecker-version                   "2.22">

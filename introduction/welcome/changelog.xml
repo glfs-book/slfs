@@ -43,6 +43,16 @@
       <para>December 30th, 2026</para>
       <itemizedlist>
         <listitem>
+          <para>[Sicarine] - platformdirs: 4.14.8 -&gt; 4.16.0. Fixes
+            <ulink url="&slfs-issues;/974">#974</ulink>.</para>
+        </listitem>
+        <listitem>
+          <para>[Sicarine] - python-sbom-backend: Added for platformdirs.</para>
+        </listitem>
+        <listitem>
+          <para>[Sicarine] - uv-build: Added for python-sbom-backend.</para>
+        </listitem>
+        <listitem>
           <para>[Sicarine] - libjuice: 1.7.4 -&gt; 1.7.7.</para>
         </listitem>
         <listitem>

@@ -74,6 +74,11 @@
       </listitem>
       <listitem>
         <para>
+          <xref linkend="python-sbom-backend"/>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
           <xref linkend="structlog"/>
         </para>
       </listitem>
@@ -89,6 +94,11 @@
       </listitem>
       <listitem>
         <para>
+          <xref linkend="uv-build"/>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
           <xref linkend="zipremove"/>
         </para>
       </listitem>
@@ -96,10 +106,10 @@
   </sect2>
 
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude"
-              href="python-dependencies/installer.xml"/>
+    href="python-dependencies/installer.xml"/>
 
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude"
-              href="python-dependencies/packageurl-python.xml"/>
+    href="python-dependencies/packageurl-python.xml"/>
 
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude"
     href="python-dependencies/platformdirs.xml"/>
@@ -108,10 +118,13 @@
     href="python-dependencies/pycurl.xml"/>
 
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude"
-              href="python-dependencies/python-sbom.xml"/>
+    href="python-dependencies/python-sbom.xml"/>
 
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude"
-              href="python-dependencies/structlog.xml"/>
+    href="python-dependencies/python-sbom-backend.xml"/>
+
+  <xi:include xmlns:xi="http://www.w3.org/2001/XInclude"
+    href="python-dependencies/structlog.xml"/>
 
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude"
     href="python-dependencies/toml.xml"/>
@@ -120,6 +133,9 @@
     href="python-dependencies/tornado.xml"/>
 
   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude"
-              href="python-dependencies/zipremove.xml"/>
+    href="python-dependencies/uv-build.xml"/>
+
+  <xi:include xmlns:xi="http://www.w3.org/2001/XInclude"
+    href="python-dependencies/zipremove.xml"/>
 
 </sect1>
