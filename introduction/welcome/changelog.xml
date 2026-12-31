@@ -43,6 +43,9 @@
       <para>December 30th, 2026</para>
       <itemizedlist>
         <listitem>
+          <para>[Sicarine] - libjuice: 1.7.4 -&gt; 1.7.7.</para>
+        </listitem>
+        <listitem>
           <para>[Sicarine] - SIMDe: 0.8.2 -&gt; 0.8.4.</para>
         </listitem>
         <listitem>
