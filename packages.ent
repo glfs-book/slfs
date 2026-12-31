@@ -201,7 +201,7 @@ version, so keep this at that. -->
 <!ENTITY intel-mediasdk-version              "23.2.2">
 <!ENTITY libdecor-version                    "0.2.5">
 <!ENTITY libspng-version                     "0.7.4">
-<!ENTITY libvpl-version                      "2.17.0">
+<!ENTITY libvpl-version                      "2.18.0">
 <!ENTITY intel-onevpl-version                "26.4.0">
 <!ENTITY xdg-desktop-portal-hyprland-version "1.4.1">
 <!-- Graphical Toolkits -->
