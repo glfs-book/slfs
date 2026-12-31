@@ -43,6 +43,9 @@
       <para>December 30th, 2026</para>
       <itemizedlist>
         <listitem>
+          <para>[Sicarine] - Go: 1.27.3 -&gt; 1.27.5.</para>
+        </listitem>
+        <listitem>
           <para>[Sicarine] - Waypipe: 0.11.3 -&gt; 0.11.4.</para>
         </listitem>
       </itemizedlist>
