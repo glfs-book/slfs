@@ -43,6 +43,9 @@
       <para>December 30th, 2026</para>
       <itemizedlist>
         <listitem>
+          <para>[Sicarine] - asio: 1-38-2 -&gt; 1-40-0.</para>
+        </listitem>
+        <listitem>
           <para>[Sicarine] - platformdirs: 4.14.8 -&gt; 4.16.0. Fixes
             <ulink url="&slfs-issues;/974">#974</ulink>.</para>
         </listitem>

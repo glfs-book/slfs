@@ -1,7 +1,7 @@
 <!-- GENERAL -->
 <!-- General Libraries -->
 <!ENTITY anthy-version                       "1:0.4-3">
-<!ENTITY asio-version                        "1-38-2">
+<!ENTITY asio-version                        "1-40-0">
 <!ENTITY capstone-version                    "5.0.9">
 <!ENTITY cglm-version                        "0.9.6">
 <!ENTITY cjson-version                       "1.7.19">
