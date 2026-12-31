@@ -43,6 +43,9 @@
       <para>December 30th, 2026</para>
       <itemizedlist>
         <listitem>
+          <para>[Sicarine] - OSTree: 2026.3 -&gt; 2026.8 (security).</para>
+        </listitem>
+        <listitem>
           <para>[Sicarine] - strace: 7.2 -&gt; 7.4.</para>
         </listitem>
         <listitem>
