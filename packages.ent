@@ -164,7 +164,7 @@ version, so keep this at that. -->
 <!ENTITY samurai-minor                       "b37524">
 <!ENTITY samurai-version                     "b37524dbb762adfd140e5c306fc4b1aa258971bf">
 <!ENTITY shaderc-version                     "2026.4">
-<!ENTITY strace-version                      "7.2">
+<!ENTITY strace-version                      "7.4">
 <!ENTITY socat-version                       "1.8.1.3">
 <!ENTITY unlambda-version                    "2.0.0">
 <!ENTITY xtrace-minor-version                "526c77">

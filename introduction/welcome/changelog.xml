@@ -43,6 +43,9 @@
       <para>December 30th, 2026</para>
       <itemizedlist>
         <listitem>
+          <para>[Sicarine] - strace: 7.2 -&gt; 7.4.</para>
+        </listitem>
+        <listitem>
           <para>[Sicarine] - yt-dlp: 2026.12.06 -&gt; 2026.12.12.</para>
         </listitem>
         <listitem>
