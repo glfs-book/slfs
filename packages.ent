@@ -221,7 +221,7 @@ version, so keep this at that. -->
 <!-- App -->
 <!ENTITY awww-version                        "0.12.1">
 <!ENTITY grim-version                        "1.5.0">
-<!ENTITY libvpl-tools-version                "1.6.0">
+<!ENTITY libvpl-tools-version                "1.7.0">
 <!ENTITY mesa-demos-version                  "9.0.0">
 <!ENTITY obs-studio-version                  "33.0.1">
 <!ENTITY obs-cef-version                     "7871">
