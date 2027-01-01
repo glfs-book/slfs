@@ -40,6 +40,16 @@
     -->
 
     <listitem>
+      <para>January 1st, 2027</para>
+      <itemizedlist>
+        <listitem>
+          <para>[zeckma] - libunbound: 1.26.2 -&gt; 1.26.3 (security). Fixes
+          <ulink url="&slfs-issues;/976">#976</ulink>.</para>
+        </listitem>
+      </itemizedlist>
+    </listitem>
+
+    <listitem>
       <para>December 30th, 2026</para>
       <itemizedlist>
         <listitem>
