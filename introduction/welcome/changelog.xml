@@ -50,7 +50,7 @@
         </listitem>
         <listitem>
           <para>[Sicarine] - platformdirs: 4.14.8 -&gt; 4.16.0. Fixes
-            <ulink url="&slfs-issues;/974">#974</ulink>.</para>
+          <ulink url="&slfs-issues;/974">#974</ulink>.</para>
         </listitem>
         <listitem>
           <para>[Sicarine] - python-sbom-backend: Added for platformdirs.</para>
@@ -68,7 +68,8 @@
           <para>[Sicarine] - fastfetch: 2.70.0 -&gt; 2.73.1.</para>
         </listitem>
         <listitem>
-          <para>[Sicarine] - OSTree: 2026.3 -&gt; 2026.8 (security).</para>
+          <para>[Sicarine] - OSTree: 2026.3 -&gt; 2026.8 (security). Fixes
+          <ulink url="&slfs-issues;/897">#897</ulink>.</para>
         </listitem>
         <listitem>
           <para>[Sicarine] - strace: 7.2 -&gt; 7.4.</para>
