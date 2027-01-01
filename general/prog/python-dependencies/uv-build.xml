@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sect2 PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+   "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" [
+  <!ENTITY % general-entities SYSTEM "../../../general.ent">
+  %general-entities;
+
+  <!ENTITY uv-build-download "https://files.pythonhosted.org/packages/source/u/uv-build/uv_build-&uv-build-version;.tar.gz">
+]>
+
+  <sect2 id="uv-build" xreflabel="uv-build-&uv-build-version;">
+
+    <title>uv-build-&uv-build-version;</title>
+
+    <indexterm zone="uv-build">
+      <primary sortas="a-uv-build">uv-build</primary>
+    </indexterm>
+
+    <sect3 role="package">
+      <title>Introduction to uv-build Module</title>
+
+      <para>
+        The uv-build module is a small Python package
+        installer written in rust.
+      </para>
+
+      <itemizedlist spacing="compact">
+        <listitem>
+          <para>
+            Download: <ulink url="&uv-build-download;"/>
+          </para>
+        </listitem>
+      </itemizedlist>
+
+    </sect3>
+
+    <sect3 role="installation">
+      <title>Installation of uv-build</title>
+
+      <para>Build the module:</para>
+
+      &build-wheel;
+
+      <para>
+        Now, as the &root; user:
+      </para>
+
+<screen role="root"><userinput>&install-wheel; uv-build</userinput></screen>
+
+    </sect3>
+
+    <sect3 role="commands">
+      &pip3-cmd-explain;
+    </sect3>
+
+    <sect3 role="content">
+      <title>Contents</title>
+
+      <segmentedlist>
+        <segtitle>Installed Programs</segtitle>
+        <segtitle>Installed Libraries</segtitle>
+        <segtitle>Installed Directories</segtitle>
+
+        <seglistitem>
+          <seg>None</seg>
+          <seg>None</seg>
+          <seg>
+            /usr/lib/python&python3-majorver;/site-packages/uv_build and
+            /usr/lib/python&python3-majorver;/site-packages/uv_build-&uv-build-version;.dist-info
+          </seg>
+        </seglistitem>
+      </segmentedlist>
+
+    </sect3>
+
+  </sect2>

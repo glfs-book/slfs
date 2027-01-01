@@ -199,8 +199,9 @@
       <ulink url="https://github.com/aja-video/libajantv2">libajantv2</ulink>,
       <ulink url="&arch-pkgs;/extra/x86_64/librist/">librist</ulink>,
       <ulink url="https://github.com/xiph/rnnoise">librnnoise</ulink>
-      (if not installed, an internal copy will be used), and
-      <ulink url="&arch-pkgs;/extra/x86_64/sndio/">sndio</ulink>
+      (if not installed, an internal copy will be used),
+      <ulink url="&arch-pkgs;/extra/x86_64/sndio/">sndio</ulink>, and
+      <ulink url="https://github.com/steinbergmedia/vst3sdk">VST SDK</ulink>
     </para>
 
   </sect2>
@@ -271,6 +272,7 @@ cmake -D CMAKE_INSTALL_PREFIX=/usr             \
       -D ENABLE_JACK=OFF                       \
       -D ENABLE_NEW_MPEGTS_OUTPUT=OFF          \
       -D OBS_COMPILE_DEPRECATION_AS_WARNING=ON \
+      -D ENABLE_VST3=OFF                       \
       -G Ninja -W no-author ..                &amp;&amp;
 
 ninja</userinput></screen>
@@ -375,6 +377,11 @@ ninja</userinput></screen>
       <parameter>-D OBS_COMPILE_DEPRECATION_AS_WARNING=ON</parameter>: This
       ensures there are no build failures due to deprecated features in the
       FFmpeg side being used.
+    </para>
+
+    <para>
+      <parameter>-D ENABLE_VST3=OFF</parameter>: This switch disables building
+      an optional plugin for Steinberg's VST SDK.
     </para>
 
   </sect2>

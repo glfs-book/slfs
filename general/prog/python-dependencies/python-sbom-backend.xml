@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sect2 PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+   "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" [
+  <!ENTITY % general-entities SYSTEM "../../../general.ent">
+  %general-entities;
+
+  <!ENTITY python-sbom-backend-download "https://files.pythonhosted.org/packages/source/p/python-sbom-backend/python_sbom_backend-&python-sbom-backend-version;.tar.gz">
+]>
+
+  <sect2 id="python-sbom-backend" xreflabel="python-sbom-backend-&python-sbom-backend-version;">
+
+    <title>python-sbom-backend-&python-sbom-backend-version;</title>
+
+    <indexterm zone="python-sbom-backend">
+      <primary sortas="a-python-sbom-backend">python-sbom-backend</primary>
+    </indexterm>
+
+    <sect3 role="package">
+      <title>Introduction to python-sbom-backend Module</title>
+
+      <para>
+        The python-sbom-backend module is used by some Python packages
+        to add a PEP 770-compliant SBOM to Python wheels.
+      </para>
+
+      <itemizedlist spacing="compact">
+        <listitem>
+          <para>
+            Download: <ulink url="&python-sbom-backend-download;"/>
+          </para>
+        </listitem>
+      </itemizedlist>
+
+      <bridgehead renderas="sect4">python-sbom-backend Dependencies</bridgehead>
+
+      <bridgehead renderas="sect5">Required</bridgehead>
+      <para role='required'>
+        <xref linkend="uv-build"/>
+      </para>
+
+    </sect3>
+
+    <sect3 role="installation">
+      <title>Installation of python-sbom-backend</title>
+
+      <para>Build the module:</para>
+
+      &build-wheel;
+
+      <para>
+        Now, as the &root; user:
+      </para>
+
+<screen role="root"><userinput>&install-wheel; python-sbom-backend</userinput></screen>
+
+    </sect3>
+
+    <sect3 role="commands">
+      &pip3-cmd-explain;
+    </sect3>
+
+    <sect3 role="content">
+      <title>Contents</title>
+
+      <segmentedlist>
+        <segtitle>Installed Programs</segtitle>
+        <segtitle>Installed Libraries</segtitle>
+        <segtitle>Installed Directories</segtitle>
+
+        <seglistitem>
+          <seg>None</seg>
+          <seg>None</seg>
+          <seg>
+            /usr/lib/python&python3-majorver;/site-packages/python_sbom_backend and
+            /usr/lib/python&python3-majorver;/site-packages/python_sbom_backend-&python-sbom-backend-version;.dist-info
+          </seg>
+        </seglistitem>
+      </segmentedlist>
+
+    </sect3>
+
+  </sect2>
